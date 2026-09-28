@@ -1,15 +1,36 @@
-<p align="center"><img src="assets/banner.svg" alt="brine: interviews in, Gherkin out" width="100%"></p>
+<p align="center"><img src="assets/banner.webp" alt="brine: model the behavior before you build it" width="100%"></p>
 
 # brine
 
 [![skills.sh](https://skills.sh/b/shinyobjectz/brine)](https://skills.sh/shinyobjectz/brine) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-Interviews in, Gherkin out.
+Model the behavior before you build it.
 
-brine is a question tree you send to someone who knows a process better than anyone, and can't
-describe it. They answer one question at a time, typed or spoken. Their recordings are transcribed on
-the server, a decision model reads each free answer to choose which follow-up to ask, and the
-answers come back as a bundle that Claude turns into `.feature` files.
+Most software gets planned from what people say they want. brine plans it from how the work
+actually happens. You send a question tree to the people who do the work: the team that will use
+your internal AI product, the customer or client an app is for, the expert whose process you are
+automating. They answer one question at a time, typed or spoken. A model reads each answer to choose
+the next question, so the interview follows what they actually do. Their answers come back as a
+behavior model you can build against:
+
+- **Gherkin scenarios** for how the work flows, each one traced to the answers it came from.
+- **A fact ledger** for everything else they said: numbers, timers, rules, their exact wording, real
+  cases, red flags, terms, wishes, risks and what they measure. Each fact is typed and cited, and
+  can be emitted as constants for code or rendered as a backlog, risk register or playbook.
+
+Use it to:
+
+- **Plan your team's internal AI product and its stack.** Interview the people whose work the agent
+  will do. The ledger shows which steps are rules (code), which are judgment (a model with evals
+  drawn from real cases), which need a person, and which systems and data each step touches.
+  That tells you the stack, not a vendor's demo.
+- **Plan an app around a customer, client or user.** Model their process before you design
+  screens: the states a record moves through, the clocks that drive reminders, the messages they
+  actually send, and the exceptions they handle by hand today.
+- **Capture an expert's process** before it changes hands, and turn it into specs a team or an
+  agent can follow.
+
+## How it works
 
 - **The tree** (`src/spec.ts`, `src/walk.ts`). Chapters of questions, walked in order. `when` guards
   skip what does not apply, `next` jumps go forward, and `decide` asks
